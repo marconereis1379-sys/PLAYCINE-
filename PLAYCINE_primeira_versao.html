@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08080c">
+<title>PLAYCINE — Seu cinema</title>
+<style>
+:root{--bg:#08080c;--panel:#15151d;--muted:#a8a8b5;--red:#e50932;--line:#292934;--white:#f7f7fa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer;border:0}
+header{height:72px;position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:#08080cf2;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
+.logo{font-size:25px;font-weight:950;letter-spacing:1px;text-decoration:none;color:white}.logo .play{color:var(--red)}.playmark{display:inline-grid;place-items:center;width:25px;height:25px;border:2px solid var(--red);border-radius:8px;margin-right:7px;font-size:13px;color:var(--red);vertical-align:1px}
+nav{display:flex;gap:22px;align-items:center}nav a{color:#dddde5;text-decoration:none;font-size:13px;font-weight:650}nav a:hover{color:white}.admin-link{background:#252530;color:#eee;border:1px solid #41414e;padding:9px 13px;border-radius:8px}
+.hero{min-height:480px;position:relative;display:flex;align-items:end;padding:65px 7vw 58px;overflow:hidden;background:linear-gradient(90deg,#08080c 0%,#08080ce8 36%,#08080c65 72%,#08080c55),linear-gradient(0deg,#08080c 0%,transparent 42%),radial-gradient(ellipse at 78% 25%,#71172d 0,#32101e 35%,#12121c 72%)}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 45%,#e509321c,transparent 38%);pointer-events:none}.hero-content{position:relative;z-index:1;max-width:640px}.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#ff849a;font-weight:800}.hero h1{font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-2px;margin:15px 0}.hero p{max-width:550px;color:#d0ced5;line-height:1.7;margin:0 0 22px}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border-radius:8px;padding:12px 19px;font-weight:800}.btn-red{background:var(--red);color:white}.btn-light{background:#ffffffea;color:#111}.btn-quiet{background:#252530;color:white;border:1px solid #444451}
+main{max-width:1500px;margin:auto;padding:0 5vw 65px}.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:26px 0 20px}.search{background:#171720;border:1px solid #343440;border-radius:9px;padding:12px 14px;color:white;width:min(100%,330px);outline:none}.search:focus{border-color:#b84a60}.filters{display:flex;gap:8px;overflow:auto;padding:0 0 20px}.chip{white-space:nowrap;border-radius:20px;padding:8px 14px;background:#1b1b25;color:#c9c9d2;border:1px solid #33333f;font-size:12px}.chip.active{background:#5b1427;border-color:#9c2442;color:white}
+.section{margin:26px 0 36px}.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:15px}.section h2{font-size:21px;margin:0}.section-sub{font-size:12px;color:var(--muted)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(155px,190px);gap:15px;overflow-x:auto;padding:2px 2px 14px;scroll-snap-type:x mandatory}.card{scroll-snap-align:start;min-width:0;background:#14141c;border:1px solid #292934;border-radius:11px;overflow:hidden;transition:transform .22s,border-color .22s,box-shadow .22s}.card:hover,.card:focus-within{transform:translateY(-5px) scale(1.025);border-color:#6e3343;box-shadow:0 12px 30px #0008}.poster{aspect-ratio:2/3;background:linear-gradient(145deg,#33263a,#101018 65%,#60162d);position:relative;overflow:hidden}.poster img{width:100%;height:100%;object-fit:cover;display:block}.poster-fallback{height:100%;display:grid;place-items:center;text-align:center;padding:15px;color:#ddd;font-weight:900;font-size:22px;letter-spacing:2px}.card-info{padding:11px}.card-info h3{font-size:14px;margin:0 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{font-size:11px;color:#aaaab6}.card-actions{display:flex;gap:7px;margin-top:10px}.card-actions button{flex:1;padding:8px 7px;border-radius:7px;font-size:11px;font-weight:800}.watch-small{background:var(--red);color:white}.fav{background:#292934;color:#eee}.fav.on{color:#ff7189}.empty{border:1px dashed #393945;padding:35px;text-align:center;border-radius:12px;color:#aaa;display:none}
+.modal{position:fixed;inset:0;background:#000e;z-index:30;display:none;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.dialog{width:min(850px,100%);max-height:92vh;overflow:auto;background:#15151e;border:1px solid #393945;border-radius:15px;padding:20px}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.dialog h2{margin:0;font-size:25px}.close{background:#2a2a35;color:white;padding:9px 12px;border-radius:8px}.detail-poster{width:150px;max-width:38%;float:left;margin:16px 18px 10px 0;border-radius:8px}.detail-copy{color:#d2d2dc}.video-frame{width:100%;aspect-ratio:16/9;border:0;background:#000;border-radius:10px;margin-top:12px}.drive-note{font-size:12px;color:#aaa;margin-top:8px}
+footer{border-top:1px solid #24242d;padding:25px 5vw 35px;color:#858592;font-size:12px;text-align:center}.footer-logo{font-weight:900;color:#eee;font-size:16px;margin-bottom:7px}
+.notice{max-width:850px;margin:20px auto;padding:14px 16px;border:1px solid #594a2d;background:#211d15;color:#e7d9b7;border-radius:9px;font-size:12px;line-height:1.6}
+@media(max-width:650px){header{height:auto;min-height:65px;padding:12px 4vw;align-items:flex-start;gap:12px;flex-direction:column}nav{gap:13px;flex-wrap:wrap}nav a{font-size:12px}.hero{min-height:410px;padding:50px 6vw 42px}.hero h1{font-size:48px}main{padding:0 4vw 50px}.rail{grid-auto-columns:43vw;gap:11px}.toolbar{align-items:stretch}.search{width:100%}.section h2{font-size:18px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#inicio"><span class="playmark">▶</span>PLAY<span class="play">CINE</span></a>
+  <nav aria-label="Menu principal">
+    <a href="#inicio">Início</a><a href="#catalogo">Filmes</a><a href="#generos">Gêneros</a><a href="#lancamentos">Lançamentos</a><a href="#mais">Mais assistidos</a><a href="#favoritos">Minha lista</a>
+    <button class="admin-link" id="adminInfo">Área do administrador</button>
+  </nav>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <div class="eyebrow">Seu cinema • PLAYCINE</div>
+    <h1>Grandes histórias.<br>Uma tela para cada.</h1>
+    <p>Explore o catálogo, descubra histórias e encontre seu próximo filme. Uma experiência de cinema com capas em destaque e navegação simples.</p>
+    <div class="actions"><button class="btn btn-light" id="heroWatch">▶ &nbsp; Assistir em destaque</button><a class="btn btn-quiet" href="#catalogo">＋ &nbsp; Explorar catálogo</a></div>
+  </div>
+</section>
+
+<main id="catalogo">
+  <div class="toolbar">
+    <div><h2 style="margin:0">Explore o catálogo</h2><div class="section-sub" id="count">Carregando títulos…</div></div>
+    <input class="search" id="search" type="search" placeholder="Buscar pelo nome do filme…" aria-label="Buscar pelo nome do filme">
+  </div>
+  <div class="filters" id="filters" aria-label="Filtros por gênero">
+    <button class="chip active" data-genre="Todos">Todos</button><button class="chip" data-genre="Ação">Ação</button><button class="chip" data-genre="Aventura">Aventura</button><button class="chip" data-genre="Comédia">Comédia</button><button class="chip" data-genre="Drama">Drama</button><button class="chip" data-genre="Ficção científica">Ficção científica</button><button class="chip" data-genre="Romance">Romance</button><button class="chip" data-genre="Suspense">Suspense</button><button class="chip" data-genre="Terror">Terror</button>
+  </div>
+  <section class="section" id="destaques"><div class="section-head"><h2>Em destaque</h2><span class="section-sub">Seleção PLAYCINE</span></div><div class="rail" id="featured"></div></section>
+  <section class="section" id="generos"><div class="section-head"><h2>Todos os filmes</h2><span class="section-sub">Capas • Sinopses • Detalhes</span></div><div class="rail" id="allMovies"></div><div class="empty" id="empty">Nenhum filme encontrado. Tente outro título ou gênero.</div></section>
+  <section class="section" id="lancamentos"><div class="section-head"><h2>Lançamentos</h2></div><div class="rail" id="newMovies"></div></section>
+  <section class="section" id="mais"><div class="section-head"><h2>Mais assistidos</h2><span class="section-sub">Ordenado pelas reproduções neste navegador</span></div><div class="rail" id="popular"></div></section>
+  <section class="section" id="favoritos"><div class="section-head"><h2>Minha lista</h2><span class="section-sub">Favoritos salvos neste dispositivo</span></div><div class="rail" id="myList"></div></section>
+  <div class="notice"><b>Sobre esta primeira versão:</b> este arquivo é um protótipo visual e funcional que guarda favoritos e contagem de reproduções neste navegador. A área administrativa, login seguro, catálogo compartilhado, botão de publicação e armazenamento online serão conectados na próxima etapa com um serviço de backend. Não existe senha administrativa segura em um HTML público. Publique somente filmes que você tenha autorização para disponibilizar.</div>
+</main>
+<footer><div class="footer-logo">▶ PLAY<span style="color:#e50932">CINE</span></div>Seu espaço de cinema.<br>© 2026 PLAYCINE • Plataforma independente.</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="dialog"><div class="dialog-head"><h2 id="modalTitle">Filme</h2><button class="close" id="closeModal">Fechar ✕</button></div><div id="modalBody"></div></div>
+</div>
+<script>
+const POSTER='https://drive.google.com/uc?export=view&id=1qdyaIph9z0k6wLItW9ErQNFIndGnZ7gv';
+const VIDEO='https://drive.google.com/file/d/1D3MUU3XTRhKrGMYZ9Y9FsYr8ux7Ptmd1/preview';
+const defaultFilms=[{
+ id:'a-bruxa',title:'A Bruxa',genre:'Terror',year:'2026',duration:'1h 30min',
+ synopsis:'Em uma pequena vila cercada por uma floresta sombria, acontecimentos inexplicáveis começam a despertar o medo entre os moradores. Quando uma jovem chega ao local em busca de respostas, acaba descobrindo uma antiga lenda sobre uma presença misteriosa que assombra a região há gerações. À medida que segredos esquecidos vêm à tona, ela percebe que nem todas as histórias são apenas lendas — e que escapar daquela maldição pode ser muito mais difícil do que imaginava.',
+ poster:POSTER,video:VIDEO,featured:true,views:0
+}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let films;
+try{films=JSON.parse(localStorage.getItem('playcine_films_v1')||'null')||defaultFilms}catch(e){films=defaultFilms}
+let genre='Todos',activeFilm=null;
+function persist(){try{localStorage.setItem('playcine_films_v1',JSON.stringify(films))}catch(e){}}
+function card(f){const image=f.poster?`<img src="${esc(f.poster)}" alt="Capa de ${esc(f.title)}" onerror="this.remove();this.parentElement.innerHTML='<div class=poster-fallback>${esc(f.title)}</div>'">`:`<div class="poster-fallback">${esc(f.title)}</div>`;
+return `<article class="card"><div class="poster">${image}</div><div class="card-info"><h3 title="${esc(f.title)}">${esc(f.title)}</h3><div class="meta">${esc([f.genre,f.year,f.duration].filter(Boolean).join(' • '))}</div><div class="card-actions"><button class="watch-small" onclick="openFilm('${esc(f.id)}')">▶ Assistir</button><button class="fav ${isFav(f.id)?'on':''}" aria-label="Favoritar ${esc(f.title)}" onclick="toggleFav('${esc(f.id)}')">${isFav(f.id)?'♥':'♡'}</button></div></div></article>`}
+function isFav(id){try{return (JSON.parse(localStorage.getItem('playcine_favs')||'[]')).includes(id)}catch(e){return false}}
+function draw(){
+ const q=$('search').value.trim().toLocaleLowerCase('pt-BR');
+ const visible=films.filter(f=>(genre==='Todos'||f.genre===genre)&&(!q||f.title.toLocaleLowerCase('pt-BR').includes(q)));
+ $('count').textContent=`${films.length} ${films.length===1?'filme':'filmes'} no catálogo`;
+ $('allMovies').innerHTML=visible.map(card).join('');$('empty').style.display=visible.length?'none':'block';
+ const featured=films.filter(f=>f.featured);$('featured').innerHTML=(featured.length?featured:films.slice(0,5)).map(card).join('');
+ const sorted=[...films].sort((a,b)=>(Number(b.year)||0)-(Number(a.year)||0));$('newMovies').innerHTML=sorted.slice(0,8).map(card).join('');
+ $('popular').innerHTML=[...films].sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,8).map(card).join('');
+ $('myList').innerHTML=films.filter(f=>isFav(f.id)).map(card).join('')||'<div class="section-sub">Seus filmes favoritos aparecerão aqui.</div>';
+}
+window.openFilm=id=>{const f=films.find(x=>x.id===id);if(!f)return;activeFilm=id;$('modalTitle').textContent=f.title;
+let video='';if(f.video){if(/drive\.google\.com\/file\/d\//.test(f.video)){video=`<iframe class="video-frame" src="${esc(f.video)}" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Reprodutor de ${esc(f.title)}"></iframe><div class="drive-note">O vídeo é exibido pelo Google Drive. A disponibilidade depende das permissões e dos limites do Drive.</div>`}
+else if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(f.video)){video=`<video class="video-frame" controls playsinline src="${esc(f.video)}"></video>`}
+else{video=`<p><a style="color:#ff8299" href="${esc(f.video)}" target="_blank" rel="noopener">Abrir vídeo em nova página ↗</a></p>`}}
+$('modalBody').innerHTML=`${f.poster?`<img class="detail-poster" src="${esc(f.poster)}" alt="Cartaz de ${esc(f.title)}">`:''}<p class="meta">${esc([f.genre,f.year,f.duration].filter(Boolean).join(' • '))}</p><p class="detail-copy">${esc(f.synopsis||'Sinopse não informada.')}</p><div style="clear:both"></div>${video}`;
+$('modal').classList.add('open');};
+window.toggleFav=id=>{let a=[];try{a=JSON.parse(localStorage.getItem('playcine_favs')||'[]')}catch(e){}a=a.includes(id)?a.filter(x=>x!==id):[...a,id];localStorage.setItem('playcine_favs',JSON.stringify(a));draw()};
+$('heroWatch').onclick=()=>{const f=films.find(x=>x.featured)||films[0];if(f)openFilm(f.id)};
+$('search').addEventListener('input',draw);
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-genre]');if(!b)return;genre=b.dataset.genre;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));draw()});
+$('closeModal').onclick=()=>$('modal').classList.remove('open');$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('open')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.remove('open')});
+$('adminInfo').onclick=()=>alert('A área administrativa protegida será ativada na próxima etapa, quando conectarmos autenticação segura e banco de dados. Este protótipo não usa uma senha falsa no HTML, porque qualquer pessoa poderia descobri-la.');
+// A contagem é atualizada ao abrir um título, sem sugerir automaticamente outro filme ao terminar.
+const originalOpen=window.openFilm;window.openFilm=id=>{const f=films.find(x=>x.id===id);if(f){f.views=(f.views||0)+1;persist();draw()}originalOpen(id)};
+draw();
+</script>
+</body></html>
